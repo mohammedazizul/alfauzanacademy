@@ -33,11 +33,11 @@ Set `ADMIN_PASSWORD` and `ADMIN_SESSION_SECRET` in `.env.local` before signing i
 - `npm run build` — production build
 - `npm run start` — serve the production build
 - `npm run lint` — ESLint
-- `npm run typecheck` — TypeScript check
+- `npm run typecheck` — generate Next.js route types, then run TypeScript
 
 ## GitHub Actions CI
 
-Pushes and pull requests to `main` run `.github/workflows/ci.yml`. The workflow installs dependencies, then lints, typechecks, and builds the app.
+Pushes and pull requests to `main` run `.github/workflows/ci.yml`. The workflow installs dependencies, then lints, generates Next.js route types, typechecks, and builds the app.
 
 1. Commit and push the workflow file to `main`.
 2. Open [https://github.com/mohammedazizul/alfauzanacademy/actions](https://github.com/mohammedazizul/alfauzanacademy/actions).
