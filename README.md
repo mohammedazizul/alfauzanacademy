@@ -33,6 +33,17 @@ Set `ADMIN_PASSWORD` and `ADMIN_SESSION_SECRET` in `.env.local` before signing i
 - `npm run build` — production build
 - `npm run start` — serve the production build
 - `npm run lint` — ESLint
+- `npm run typecheck` — TypeScript check
+
+## GitHub Actions CI
+
+Pushes and pull requests to `main` run `.github/workflows/ci.yml`. The workflow installs dependencies, then lints, typechecks, and builds the app.
+
+1. Commit and push the workflow file to `main`.
+2. Open [https://github.com/mohammedazizul/alfauzanacademy/actions](https://github.com/mohammedazizul/alfauzanacademy/actions).
+3. If GitHub asks, enable Actions for the repository under **Settings → Actions → General**.
+
+This workflow checks the code. It does not deploy the site. GitHub Pages cannot host the current app, because booking, admin, and enquiry storage need a Next.js server.
 
 ## Content and contact configuration
 
