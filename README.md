@@ -1,36 +1,78 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Al-Fauzan Academy Website
 
-## Getting Started
+Bilingual marketing website and enquiry system for Al-Fauzan Academy, an online Quran, Arabic and Islamic education platform.
 
-First, run the development server:
+Default language: **Bengali**. Alternative language: **English**.
+
+Brand philosophy: **Learn • Understand • Practise** / **শিখুন • বুঝুন • আমল করুন।**
+
+## Stack
+
+- Next.js App Router, TypeScript, Tailwind CSS
+- Local JSON store for development enquiries and content
+- Supabase schema for production PostgreSQL, Auth and Storage
+- WhatsApp click-to-chat, SEO metadata, sitemap and consent-based analytics
+
+## Local development
 
 ```bash
+cp .env.example .env.local
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000). The site redirects to `/bn`.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Admin: [http://localhost:3000/admin](http://localhost:3000/admin)
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Set `ADMIN_PASSWORD` and `ADMIN_SESSION_SECRET` in `.env.local` before signing in.
 
-## Learn More
+## Scripts
 
-To learn more about Next.js, take a look at the following resources:
+- `npm run dev` — local development
+- `npm run build` — production build
+- `npm run start` — serve the production build
+- `npm run lint` — ESLint
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Content and contact configuration
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Verified public details live in `src/lib/config.ts`:
 
-## Deploy on Vercel
+- WhatsApp: `+8801768994765`
+- Email: `alfauzanfqa@gmail.com`
+- Address: Madinat Al-Amal, Nasr City, Egypt, 11855
+- Facebook: https://www.facebook.com/people/Al-Fauzan-Academy/61585293699035
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+Course copy lives in `src/lib/courses.ts` and can be edited in `/admin/content`.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Enquiry flow
+
+1. A parent, guardian or adult submits `/bn/trial` or `/en/trial`.
+2. The server validates the form, rejects honeypot spam, and saves the enquiry.
+3. The visitor receives a unique reference such as `AFA-20261224-ABC123`.
+4. The confirmation screen states that this is **not** a confirmed class booking.
+5. The visitor can continue on WhatsApp with the selected course and reference.
+
+Development storage: `data/store.json`  
+Production: apply `supabase/migrations/001_init.sql` and connect Supabase credentials.
+
+## Deployment
+
+1. Set the environment variables from `.env.example` on the host.
+2. Use a host with a writable filesystem or complete the Supabase adapter before going live.
+3. Run `npm run build` and `npm run start`, or deploy to a Next.js host such as Vercel.
+4. Point the production domain at the deployment and set `NEXT_PUBLIC_SITE_URL`.
+5. Add Google Analytics and Meta Pixel IDs only after the consent banner is in place.
+
+## Architecture notes
+
+- Public routes are locale-prefixed: `/bn/...` and `/en/...`
+- Additional languages can be added in `src/lib/config.ts` and `src/messages`
+- Admin routes are outside the locale prefix and protected by an HTTP-only session cookie
+- Future student accounts, scheduling, payments and LMS features can sit beside the current enquiry model
+
+## Launch checklist
+
+See [LAUNCH_CHECKLIST.md](./LAUNCH_CHECKLIST.md) for business information that must be verified before production.
+
+© Al-Fauzan Academy. Developer: Mohammed Azizul Hoque Sheikh (https://github.com/mohammedazizul, mohammedazizuhoquesheikh@gmai.com). With credit to Cursor Coding Agent.
