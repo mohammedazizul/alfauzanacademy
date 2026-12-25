@@ -182,6 +182,7 @@ export const bn: Dictionary = {
     privacy: "গোপনীয়তা নীতি",
     terms: "শর্তাবলি",
     facebook: "ফেসবুক",
+    madeWithCareBy: "যত্নসহ তৈরি করেছেন",
     rights: "সর্বস্বত্ব সংরক্ষিত।",
   },
   contact: {

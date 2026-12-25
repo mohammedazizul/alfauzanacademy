@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { Logo } from "@/components/brand/logo";
 import { VersionCopyright } from "@/components/layout/version-copyright";
-import { developerName } from "@/lib/app-meta";
+import { developerGithubHandle, developerGithubUrl } from "@/lib/app-meta";
 import { siteConfig, type Locale } from "@/lib/config";
 import { courses } from "@/lib/courses";
 import { localizedPath } from "@/lib/i18n";
@@ -59,7 +59,17 @@ export function Footer({ locale, dict }: { locale: Locale; dict: Dictionary }) {
         </div>
       </div>
       <div className="border-t border-white/10 px-4 py-4 text-center text-xs text-ivory/60">
-        <p>{developerName}</p>
+        <p>
+          {dict.footer.madeWithCareBy}{" "}
+          <a
+            href={developerGithubUrl}
+            target="_blank"
+            rel="nofollow noopener noreferrer"
+            className="underline-offset-2 hover:underline"
+          >
+            @{developerGithubHandle}
+          </a>
+        </p>
         <p className="mt-1">
           <VersionCopyright rights={dict.footer.rights} />
         </p>

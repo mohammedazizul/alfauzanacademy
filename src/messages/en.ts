@@ -180,6 +180,7 @@ export const en = {
     privacy: "Privacy Policy",
     terms: "Terms and Conditions",
     facebook: "Facebook",
+    madeWithCareBy: "Made with care by",
     rights: "All rights reserved.",
   },
   contact: {
